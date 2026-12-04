@@ -1,4 +1,4 @@
-FROM alpine/git AS host-source
+FROM --platform=$BUILDPLATFORM alpine/git AS host-source
 
 WORKDIR /work
 
