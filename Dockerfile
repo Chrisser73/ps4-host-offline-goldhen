@@ -2,16 +2,16 @@ FROM --platform=$BUILDPLATFORM alpine/git AS host-source
 
 WORKDIR /work
 
-RUN git clone --depth 1 https://github.com/psx8/psx8.github.io.git www \
-    && git clone --depth 1 https://github.com/well0nez/afterglow-web.git www/1400
+# psx8.github.io now vendors its own 14.00-14.02 (Afterglow + GoldHEN) host
+# under www/1400, selector route included, so it is no longer cloned or
+# patched in separately here.
+RUN git clone --depth 1 https://github.com/psx8/psx8.github.io.git www
 
 COPY scripts/ /overlays/scripts/
 
 RUN cd /overlays \
-    && sh scripts/customize-afterglow-1400.sh /work/www/1400 \
-    && sh scripts/prepare-afterglow-1400.sh /work/www \
     && sh scripts/apply-pspulse-color-overrides.sh /work/www \
-    && rm -rf /work/www/.git /work/www/1400/.git
+    && rm -rf /work/www/.git
 
 FROM nginx:alpine
 

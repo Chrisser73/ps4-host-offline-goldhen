@@ -21,7 +21,7 @@
 ![PS4 Host Offline GoldHEN banner](docs/preview.png)
 </div>
 
-Run the [psx8 PSPulse PS4 exploit host](https://github.com/psx8/psx8.github.io), its bundled GoldHEN payloads, and the [Afterglow 14.00–14.02 host](https://github.com/well0nez/afterglow-web) on your own home server or PC. This project packages both upstream static hosts in a small multi-architecture Nginx image, then shows how to add a local PS4 update-domain block and open the right firmware page from the PS4 User Guide.
+Run the [psx8 PSPulse PS4 exploit host](https://github.com/psx8/psx8.github.io), including its bundled 14.00–14.02 (Afterglow + GoldHEN) host, on your own home server or PC. This project packages the upstream static host in a small multi-architecture Nginx image, then shows how to add a local PS4 update-domain block and open the right firmware page from the PS4 User Guide.
 
 #### Workflow overview:
 ![PS4 host setup workflow](docs/workflow.svg)
@@ -240,8 +240,7 @@ docker compose up -d
 
 ## Credits and license
 
-- **Upstream host, exploit code, and payloads:** [psx8/psx8.github.io](https://github.com/psx8/psx8.github.io).
-- **Firmware 14.00–14.02 host:** [well0nez/afterglow-web](https://github.com/well0nez/afterglow-web) (AGPL-3.0); its bundled license and attribution files are retained in `/1400` in the image.
+- **Upstream host, exploit code, and payloads, including the bundled `/1400` (Afterglow + GoldHEN) host:** [psx8/psx8.github.io](https://github.com/psx8/psx8.github.io), originally based on [well0nez/afterglow-web](https://github.com/well0nez/afterglow-web) (AGPL-3.0); psx8's own copy ships without a license file. Check psx8's repository for current terms before redistributing an image containing it.
 - **This repository's Docker, Nginx, workflow, and documentation files:** [MIT License](LICENSE).
 - **Upstream host and assets:** Not covered by this repository's MIT license. Check upstream redistribution rights before publishing an image containing those files.
 
